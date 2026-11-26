@@ -1,16 +1,12 @@
-'use client'
 import Link from '@/components/link'
 import { Logo } from '@/components/ui/logo'
 import { X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import React from 'react'
 
-const menuItems = [
-    { name: 'Product', href: '#link' },
-    { name: 'Solutions', href: '#link' },
-    { name: 'Pricing', href: '#link' },
-    { name: 'Company', href: '#link' },
-]
+import { NAV, NAV_BUTTON } from '@/config/site'
+
+const menuItems = NAV.map((item) => ({ name: item.label, href: item.href }))
 
 export const HeroHeader = () => {
     const [menuState, setMenuState] = React.useState(false)
@@ -42,8 +38,9 @@ export const HeroHeader = () => {
                     <div className="relative flex flex-wrap items-center justify-between gap-6 py-5 lg:gap-0">
                         <div className="flex w-full items-center justify-between gap-12 lg:w-auto">
                             <Link
-                                href="/"
+                                href="#top"
                                 aria-label="home"
+                                onClick={() => setMenuState(false)}
                                 className="flex items-center space-x-2"
                             >
                                 <Logo uniColor />
@@ -88,6 +85,7 @@ export const HeroHeader = () => {
                                         <li key={index}>
                                             <Link
                                                 href={item.href}
+                                                onClick={() => setMenuState(false)}
                                                 className="text-foreground block py-3 text-2xl font-medium"
                                             >
                                                 <span>{item.name}</span>
@@ -99,19 +97,13 @@ export const HeroHeader = () => {
                             <div className="flex w-full flex-col space-y-3 sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit">
                                 <Button
                                     asChild
-                                    variant="outline"
                                     size="sm"
                                 >
-                                    <Link href="#">
-                                        <span>Login</span>
-                                    </Link>
-                                </Button>
-                                <Button
-                                    asChild
-                                    size="sm"
-                                >
-                                    <Link href="#">
-                                        <span>Sign Up</span>
+                                    <Link
+                                        href={NAV_BUTTON.href}
+                                        onClick={() => setMenuState(false)}
+                                    >
+                                        <span>{NAV_BUTTON.label}</span>
                                     </Link>
                                 </Button>
                             </div>

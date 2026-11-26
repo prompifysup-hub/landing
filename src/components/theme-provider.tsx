@@ -1,13 +1,13 @@
 import * as React from 'react'
 import { ThemeProvider as NextThemesProvider } from 'next-themes'
+import { THEME_MODE } from '@/prompify-settings'
 
-/** Light / dark theme (class on <html>), following the visitor's system setting by default. */
+/** Puts "light" or "dark" on <html>: always the mode Prompify set from the chosen style (THEME_MODE). */
 export function ThemeProvider({ children, ...props }: React.ComponentProps<typeof NextThemesProvider>) {
     return (
         <NextThemesProvider
             attribute="class"
-            defaultTheme="system"
-            enableSystem
+            forcedTheme={THEME_MODE}
             disableTransitionOnChange
             {...props}>
             {children}

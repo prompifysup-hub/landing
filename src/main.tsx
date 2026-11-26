@@ -3,9 +3,13 @@ import { createRoot } from 'react-dom/client'
 
 import '@fontsource-variable/inter'
 import './globals.css'
+import './theme.css'
 
 import App from './App'
 import { ThemeProvider } from './components/theme-provider'
+import { SITE } from './config/site'
+
+document.title = SITE.title
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>

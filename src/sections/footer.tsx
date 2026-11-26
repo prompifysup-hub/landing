@@ -1,40 +1,6 @@
 import Link from '@/components/link'
-import { LogoIcon } from '@/components/ui/logo'
-import { Gemini } from '@/components/logos/gemini'
-import { ClaudeAI } from '@/components/logos/claude-ai'
-import { Openai } from '@/components/logos/openai'
-import { Perplexity } from '@/components/logos/perplexity'
-import { Button } from '@/components/ui/button'
-
-const footerLinks = [
-    {
-        name: 'Product',
-        links: [
-            { href: '#', label: 'Features' },
-            { href: '#', label: 'Solutions' },
-            { href: '#', label: 'Agents' },
-            { href: '#', label: 'Pricing' },
-        ],
-    },
-    {
-        name: 'Company',
-        links: [
-            { href: '#', label: 'About' },
-            { href: '#', label: 'Blog' },
-            { href: '#', label: 'Contact' },
-            { href: '#', label: 'LinkedIn' },
-            { href: '#', label: 'X' },
-        ],
-    },
-    {
-        name: 'Legal',
-        links: [
-            { href: '#', label: 'Licence' },
-            { href: '#', label: 'Privacy Policy' },
-            { href: '#', label: 'Terms of Service' },
-        ],
-    },
-]
+import { Logo } from '@/components/ui/logo'
+import { FOOTER, SITE } from '@/config/site'
 
 export default function Footer() {
     return (
@@ -43,19 +9,18 @@ export default function Footer() {
                 <div className="grid grid-cols-2 gap-x-3 gap-y-12 sm:grid-cols-4 lg:grid-cols-6">
                     <div className="col-span-full lg:col-span-3">
                         <Link
-                            href="/"
-                            aria-label="go home"
+                            href="#top"
+                            aria-label="go to the top"
                         >
-                            <LogoIcon uniColor />
+                            <Logo />
                         </Link>
                     </div>
-
-                    {footerLinks.map((linksGroup, index) => (
-                        <div key={index}>
-                            <span className="text-foreground text-sm">{linksGroup.name}</span>
+                    {FOOTER.groups.map((group) => (
+                        <div key={group.name}>
+                            <span className="text-foreground text-sm">{group.name}</span>
                             <ul className="mt-4 list-inside space-y-4">
-                                {linksGroup.links.map((link, index) => (
-                                    <li key={index}>
+                                {group.links.map((link) => (
+                                    <li key={link.href}>
                                         <Link
                                             href={link.href}
                                             className="hover:text-primary text-muted-foreground text-sm duration-150"
@@ -68,61 +33,10 @@ export default function Footer() {
                         </div>
                     ))}
                 </div>
-                <div className="mt-24 grid gap-x-3 gap-y-6 border-t pt-6 sm:grid-cols-2">
-                    <div>
-                        <p className="text-muted-foreground text-sm">Get an AI summary of this page</p>
-                        <div className="-ml-2.5 mt-2 flex items-center">
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                asChild
-                            >
-                                <Link
-                                    href="#"
-                                    aria-label="Claude AI"
-                                >
-                                    <ClaudeAI />
-                                </Link>
-                            </Button>
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                asChild
-                            >
-                                <Link
-                                    href="#"
-                                    aria-label="OpenAI"
-                                >
-                                    <Openai />
-                                </Link>
-                            </Button>
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                asChild
-                            >
-                                <Link
-                                    href="#"
-                                    aria-label="Perplexity"
-                                >
-                                    <Perplexity className="size-5!" />
-                                </Link>
-                            </Button>
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                asChild
-                            >
-                                <Link
-                                    href="#"
-                                    aria-label="Gemini"
-                                >
-                                    <Gemini />
-                                </Link>
-                            </Button>
-                        </div>
-                    </div>
-                    <span className="text-muted-foreground block text-sm">&copy; Tailark 2025 - Present</span>
+                <div className="mt-24 border-t pt-6">
+                    <span className="text-muted-foreground block text-sm">
+                        &copy; {new Date().getFullYear()} {SITE.name}. {FOOTER.rights}
+                    </span>
                 </div>
             </div>
         </footer>

@@ -1,35 +1,22 @@
-import { Spotify } from '@/components/logos/spotify'
-import { VercelFull } from '@/components/logos/vercel'
-import { SupabaseFull } from '@/components/logos/supabase'
-import { Hulu } from '@/components/logos/hulu'
-import { Bolt } from '@/components/logos/bolt'
-import { Beacon } from '@/components/logos/beacon'
+import { PARTNERS } from '@/config/site'
 
+/* "Trusted by" strip: partner or client NAMES as text (never other companies' logos). */
 export default function LogoCloud() {
+    if (PARTNERS.names.length === 0) return null
     return (
         <section className="bg-background py-16">
-            <div className="**:fill-muted-foreground relative mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-8 md:gap-x-16">
-                <Bolt
-                    height={22}
-                    width={54}
-                />
-                <VercelFull
-                    height={22}
-                    width={84}
-                />
-                <SupabaseFull className="h-6" />
-                <Hulu
-                    height={18}
-                    width={56}
-                />
-                <Spotify
-                    height={26}
-                    width={84}
-                />
-                <Beacon
-                    height={24}
-                    width={80}
-                />
+            <div className="mx-auto max-w-5xl px-6">
+                <p className="text-muted-foreground text-center text-sm">{PARTNERS.title}</p>
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-4">
+                    {PARTNERS.names.map((name) => (
+                        <span
+                            key={name}
+                            className="text-muted-foreground text-xl font-semibold tracking-tight"
+                        >
+                            {name}
+                        </span>
+                    ))}
+                </div>
             </div>
         </section>
     )
